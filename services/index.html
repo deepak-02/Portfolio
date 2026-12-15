@@ -553,19 +553,19 @@
         <h2 class="contact__title js-split-words">Discuss <em>your project</em></h2>
 
         <div class="contact__grid">
-          <form class="form" id="contact-form" novalidate>
+          <form class="form" id="contact-form" method="post" action="https://api.deepak-ck.in/api/contact/mail" data-source="services" novalidate>
             <div class="field">
-              <input id="f-name" name="name" type="text" autocomplete="name" placeholder=" " required>
+              <input id="f-name" maxlength="100" name="name" type="text" autocomplete="name" placeholder=" " required>
               <label for="f-name">Your name</label>
               <p class="field__error" id="e-name" aria-live="polite"></p>
             </div>
             <div class="field">
-              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder=" " required>
+              <input id="f-email" maxlength="254" name="email" type="email" autocomplete="email" inputmode="email" placeholder=" " required>
               <label for="f-email">Your email</label>
               <p class="field__error" id="e-email" aria-live="polite"></p>
             </div>
             <div class="field">
-              <textarea id="f-message" name="message" rows="5" placeholder=" " required></textarea>
+              <textarea id="f-message" maxlength="5000" name="message" rows="5" placeholder=" " required></textarea>
               <label for="f-message">Message</label>
               <p class="field__error" id="e-message" aria-live="polite"></p>
             </div>
@@ -625,7 +625,7 @@
       /* animation libraries are skipped where they would not run: lite mode, reduced motion, crawlers and speed tests */
       var still = window.__LITE__ || window.__BOT__ || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       var list = still ? [] : ['../js/vendor/gsap.min.js', '../js/vendor/ScrollTrigger.min.js', '../js/vendor/lenis.min.js'];
-      list.push('../js/main.js');
+      list.push('../js/main.js?v=20261216');
       for (var i = 0; i < list.length; i++) {
         var s = document.createElement('script');
         s.src = list[i]; s.async = false;

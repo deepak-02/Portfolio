@@ -33,7 +33,7 @@ Check both themes, the mobile menu, gallery arrows and Escape, and the contact l
 
 Deploy: push to GitHub and import in Vercel (framework preset: Other).
 
-Contact form posts to `https://portfolio-backend-yq1y.onrender.com/api/contact/mail` with `{ name, email, message }`.
+Both contact forms use `js/main.js` to post `{ name, email, message, submissionId }` to `https://api.deepak-ck.in/api/contact/mail`. On localhost or 127.0.0.1 the endpoint is `http://127.0.0.1:8080/api/contact/mail`. Start the separate Portfolio-Backend API and allow the local preview origin for development. A successful response confirms SQLite storage. Gmail notifications run separately on the VPS. Keep all mail credentials on the backend.
 
 ## Search readiness
 

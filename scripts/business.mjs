@@ -225,6 +225,7 @@ const navigation = segment('  <!-- Cursor -->', '  <main')
     links.map(([href, label], i) => `      <a href="${href}"><span>0${i+1}</span>${label}</a>\n`).join(''));
 
 const footer = segment('    <!-- ============ CONTACT')
+  .replace('data-source="portfolio"', 'data-source="services"')
   .replace('index">07', 'index">04')
   .replace("Let's build something <em>great</em> together.", 'Discuss <em>your project</em>');
 

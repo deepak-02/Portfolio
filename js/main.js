@@ -16,7 +16,6 @@
   const reduceMotion = LITE || BOT || mq('(prefers-reduced-motion: reduce)');
   const finePointer = !LITE && mq('(hover: hover) and (pointer: fine)');
   const hasGSAP = !LITE && typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
-  const API = 'https://portfolio-backend-yq1y.onrender.com';
 
   if (reduceMotion) root.classList.add('reduced');
 
@@ -389,6 +388,9 @@
   /* ---------- Contact form ---------- */
   (function contactForm() {
     const form = $('#contact-form');
+    const contactEndpoint = ['localhost', '127.0.0.1'].includes(location.hostname)
+      ? 'http://127.0.0.1:8080/api/contact/mail'
+      : form.action;
     const status = $('.form__status', form);
     const btn = $('.btn--submit', form);
     const btnText = $('.btn__text', btn);
@@ -413,43 +415,56 @@
       i.addEventListener('input', () => { if (i.closest('.field').classList.contains('is-invalid')) validate(i); });
     });
 
+    let lastPayload, submissionId;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (btn.disabled) return;
       const inputs = $$('input, textarea', form);
       const results = inputs.map(validate);
       if (results.includes(false)) { inputs[results.indexOf(false)].focus(); return; }
 
       const data = {
+        source: form.dataset.source,
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
         message: form.elements.message.value.trim()
       };
+      const payload = JSON.stringify(data);
+      if (payload !== lastPayload) {
+        submissionId = window.crypto?.randomUUID?.();
+        lastPayload = payload;
+      }
+      btn.disabled = true;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
       btn.classList.add('is-sending'); btnText.textContent = 'Sending…';
       status.className = 'form__status'; status.textContent = '';
       try {
-        const res = await fetch(API + '/api/contact/mail', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+        const res = await fetch(contactEndpoint, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, submissionId }), signal: controller.signal
         });
-        if (!res.ok) throw new Error('Server error');
+        if (res.status === 429 || res.status === 400) {
+          status.className = 'form__status is-error';
+          status.textContent = res.status === 429
+            ? 'Too many messages. Please try again later or email deepakck02@gmail.com.'
+            : 'Please check your name, email address and message.';
+          return;
+        }
+        if (!res.ok || !(await res.json()).success) throw new Error('Submission failed');
         status.className = 'form__status is-success';
-        status.textContent = "Message sent — thank you! I'll get back to you soon.";
+        status.textContent = "Message received — thank you! I'll get back to you soon.";
+        lastPayload = null;
         form.reset();
       } catch (_) {
         status.className = 'form__status is-error';
-        status.textContent = 'Could not send right now. Please email me directly at deepakck02@gmail.com.';
+        status.textContent = 'Could not confirm receipt. Please retry or email deepakck02@gmail.com.';
       } finally {
+        clearTimeout(timeout);
+        btn.disabled = false;
         btn.classList.remove('is-sending'); btnText.textContent = 'Send message';
       }
     });
-
-    // wake the (sleeping) Render backend only when someone heads for the form
-    let woke = false;
-    const wake = () => { if (woke || BOT) return; woke = true; fetch(API + '/', { mode: 'no-cors' }).catch(() => {}); };
-    form.addEventListener('focusin', wake, { once: true });
-    if ('IntersectionObserver' in window) {
-      const wio = new IntersectionObserver(([en]) => { if (en.isIntersecting) { wake(); wio.disconnect(); } }, { rootMargin: '600px 0px' });
-      wio.observe(form);
-    }
   })();
 
   /* ---------- Accordion animation for <details> ---------- */
