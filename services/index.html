@@ -625,7 +625,7 @@
       /* animation libraries are skipped where they would not run: lite mode, reduced motion, crawlers and speed tests */
       var still = window.__LITE__ || window.__BOT__ || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       var list = still ? [] : ['../js/vendor/gsap.min.js', '../js/vendor/ScrollTrigger.min.js', '../js/vendor/lenis.min.js'];
-      list.push('../js/main.js?v=20261216');
+      list.push('../js/main.js?v=20261216-2');
       for (var i = 0; i < list.length; i++) {
         var s = document.createElement('script');
         s.src = list[i]; s.async = false;

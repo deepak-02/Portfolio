@@ -416,6 +416,17 @@
     });
 
     let lastPayload, submissionId;
+    // Optional spam signal. Private browsing or blocked storage must not break the form.
+    function browserId() {
+      try {
+        const key = 'dck-contact-browser';
+        const saved = localStorage.getItem(key);
+        if (saved && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(saved)) return saved;
+        const id = crypto.randomUUID();
+        localStorage.setItem(key, id);
+        return id;
+      } catch { return undefined; }
+    }
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (btn.disabled) return;
@@ -442,12 +453,12 @@
       try {
         const res = await fetch(contactEndpoint, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...data, submissionId }), signal: controller.signal
+          body: JSON.stringify({ ...data, submissionId, browserId: browserId() }), signal: controller.signal
         });
         if (res.status === 429 || res.status === 400) {
           status.className = 'form__status is-error';
           status.textContent = res.status === 429
-            ? 'Too many messages. Please try again later or email deepakck02@gmail.com.'
+            ? 'Message limit reached. Please wait 15 minutes before trying again.'
             : 'Please check your name, email address and message.';
           return;
         }
