@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en-IN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deepak C K · Full-Stack Developer (Flutter, Node.js) · Kerala, India</title>
-  <meta name="description" content="Deepak C K is a full-stack developer from Alappuzha, Kerala with 3+ years building Flutter apps and Node.js backends. Creator of Sanchara, Orbit Prep and PSC Prep Studio.">
+  <meta name="description" content="Deepak C K is a full-stack developer in Alappuzha, Kerala with 3+ years building Flutter apps and Node.js backends. Explore Sanchara and freelance services.">
   <meta name="author" content="Deepak C K">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.deepak-ck.in/">
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="Deepak C K">
   <meta property="og:url" content="https://www.deepak-ck.in/">
   <meta property="og:title" content="Deepak C K · Full-Stack Developer">
-  <meta property="og:description" content="Flutter apps and Node.js backends, built end to end. Creator of Sanchara, Orbit Prep and PSC Prep Studio.">
+  <meta property="og:description" content="Flutter apps and Node.js backends, built end to end. Creator of Sanchara. Explore projects and freelance services.">
   <meta property="og:image" content="https://www.deepak-ck.in/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,9 +27,10 @@
   <meta property="profile:last_name" content="C K">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Deepak C K · Full-Stack Developer">
-  <meta name="twitter:description" content="Flutter apps and Node.js backends, built end to end. Creator of Sanchara, Orbit Prep and PSC Prep Studio.">
+  <meta name="twitter:description" content="Flutter apps and Node.js backends, built end to end. Creator of Sanchara. Explore projects and freelance services.">
   <meta name="twitter:image" content="https://www.deepak-ck.in/images/og-image.png">
 
+  <meta name="twitter:image:alt" content="Deepak C K, full-stack developer">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -68,7 +69,9 @@
         "name": "Deepak C K · Full-Stack Developer",
         "inLanguage": "en-IN",
         "dateCreated": "2026-11-03",
-        "dateModified": "2026-11-07",
+        "dateModified": "2026-12-15",
+        "isPartOf": { "@id": "https://www.deepak-ck.in/#website" },
+        "mentions": [{ "@id": "https://www.deepak-ck.in/#work" }, { "@id": "https://www.deepak-ck.in/services/#page" }],
         "mainEntity": { "@id": "https://www.deepak-ck.in/#person" }
       },
       {
@@ -76,10 +79,15 @@
         "@id": "https://www.deepak-ck.in/#website",
         "url": "https://www.deepak-ck.in/",
         "name": "Deepak C K",
+        "hasPart": [
+          { "@id": "https://www.deepak-ck.in/#profile" },
+          { "@type": "CollectionPage", "@id": "https://www.deepak-ck.in/services/#page", "url": "https://www.deepak-ck.in/services/", "name": "Freelance services" }
+        ],
         "publisher": { "@id": "https://www.deepak-ck.in/#person" }
       },
       {
         "@type": "ItemList",
+        "@id": "https://www.deepak-ck.in/#work",
         "name": "Selected work by Deepak C K",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareApplication", "name": "Sanchara", "url": "https://thesanchara.com", "applicationCategory": "TravelApplication", "operatingSystem": "Android, iOS", "author": { "@id": "https://www.deepak-ck.in/#person" } } },
@@ -117,6 +125,15 @@
 
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/business.css">
+  <script defer src="js/gallery.js"></script>
+  <noscript>
+    <style>
+      .menu-toggle, .theme-toggle, .copy-btn, #contact-form, .demo-copy button { display: none; }
+      .contact__grid { grid-template-columns: 1fr; }
+      .hero-screen, .demo-preview { pointer-events: none; }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -177,7 +194,10 @@
           <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         </button>
-        <a href="#contact" class="btn btn--small nav__cta" data-magnetic>Let's talk</a>
+        <a href="services/" class="btn btn--primary btn--small nav__cta" data-magnetic>
+          <span><span class="nav__verb">View </span>Services</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span>
         </button>
@@ -294,10 +314,10 @@
         </div>
 
         <dl class="stats">
-          <div class="stat" data-reveal><dt>Years of experience</dt><dd><span class="js-counter" data-to="3">0</span><sup>+</sup></dd></div>
-          <div class="stat" data-reveal><dt>Projects delivered</dt><dd><span class="js-counter" data-to="7">0</span><sup>+</sup></dd></div>
-          <div class="stat" data-reveal><dt>Published apps</dt><dd><span class="js-counter" data-to="2">0</span></dd></div>
-          <div class="stat" data-reveal><dt>Technologies</dt><dd><span class="js-counter" data-to="8">0</span><sup>+</sup></dd></div>
+          <div class="stat" data-reveal><dt>Years of experience</dt><dd><span class="js-counter" data-to="3">3</span><sup>+</sup></dd></div>
+          <div class="stat" data-reveal><dt>Projects delivered</dt><dd><span class="js-counter" data-to="7">7</span><sup>+</sup></dd></div>
+          <div class="stat" data-reveal><dt>Published apps</dt><dd><span class="js-counter" data-to="2">2</span></dd></div>
+          <div class="stat" data-reveal><dt>Technologies</dt><dd><span class="js-counter" data-to="8">8</span><sup>+</sup></dd></div>
         </dl>
       </div>
     </section>
@@ -692,11 +712,209 @@
       </div>
     </section>
 
+    <!-- business:start · generated by scripts/business.mjs -->
+    <section class="section business" id="showcases">
+    <div class="container">
+      <header class="section-head">
+        <span class="section-head__index">05</span>
+        <p class="eyebrow">Interactive concepts</p>
+      </header>
+      <h2 class="section-title">Business Website <em>Showcases</em></h2>
+      <p class="business-intro">Explore interactive website concepts designed to help businesses establish a professional digital presence and deliver better customer experiences.</p>
+      <div class="demo-grid">
+        <article class="demo" id="malabar-table-demo">
+      <button class="demo-preview" aria-label="View Malabar Table screenshots" aria-haspopup="dialog" aria-controls="malabar-table">
+        <span class="device-pair">
+        <span class="browser-frame"><img src="images/showcases/malabar-table/homepage.webp" alt="Malabar Table homepage with a rotating platter of Kerala dishes"
+          width="1920" height="1080" loading="lazy" decoding="async"></span>
+        <img src="images/showcases/malabar-table/mobile.webp" alt="Mobile layout with the menu button above the interactive platter"
+          width="390" height="844" loading="lazy" decoding="async">
+      </span>
+      </button>
+      <div class="demo-copy">
+        <p class="eyebrow">Restaurant &amp; Hospitality · Interactive Business Demo</p>
+        <h3>Malabar Table <span>— Restaurant &amp; Digital Menu Website</span></h3>
+        <p>A modern, responsive restaurant website concept combining an elegant digital dining experience with interactive customer features and an administrative dashboard.</p>
+        <ul class="highlights"><li>Digital menu</li>
+<li>Table QR codes</li>
+<li>Special offers</li></ul>
+        <ul class="tags" aria-label="Technologies"><li>React</li>
+<li>TypeScript</li>
+<li>Vite</li>
+<li>GSAP</li></ul>
+        <p class="demo-note">The dashboard and table service run as a local prototype for demonstration only.</p>
+
+        <div class="business-actions">
+          <a class="btn btn--primary" href="https://malabar-table-demo.vercel.app/" aria-label="View Live Demo of Malabar Table" target="_blank" rel="noopener">View Live Demo <span aria-hidden="true">↗</span></a>
+          <button class="btn btn--ghost" aria-haspopup="dialog" aria-controls="malabar-table">Explore Features</button>
+        </div>
+      </div>
+      <dialog class="gallery" id="malabar-table" aria-labelledby="malabar-table-title" data-lenis-prevent>
+        <header>
+          <h3 id="malabar-table-title">Malabar Table</h3>
+          <button class="gallery-close" aria-label="Close gallery" autofocus>×</button>
+        </header>
+        <figure>
+          <img alt="">
+          <div class="gallery-controls">
+            <button aria-label="Previous screenshot">←</button>
+            <span aria-live="polite"></span>
+            <button aria-label="Next screenshot">→</button>
+          </div>
+          <figcaption></figcaption>
+        </figure>
+        <div class="gallery-details">
+          <p>The dashboard and table service run as a local prototype for demonstration only.</p>
+          <ul><li>Explore Kerala dishes on a rotating platter and search the digital menu in English or Malayalam.</li>
+<li>Show promotions, update availability and mark dishes as sold out from the staff dashboard.</li>
+<li>Identify tables by QR code and demonstrate how guests can request a waiter.</li>
+<li>Browse mobile-first dish pages with individual URLs and descriptive titles for search.</li></ul>
+          <p><strong>Designed for</strong> Restaurants, cafés, hotels, bakeries and other hospitality businesses.</p>
+          <a class="btn btn--primary" href="https://malabar-table-demo.vercel.app/" aria-label="View Live Demo of Malabar Table" target="_blank" rel="noopener">View Live Demo <span aria-hidden="true">↗</span></a>
+        </div>
+        <template><img src="images/showcases/malabar-table/homepage.webp" alt="Malabar Table homepage with a rotating platter of Kerala dishes">
+<img src="images/showcases/malabar-table/mobile.webp" alt="Mobile layout with the menu button above the interactive platter">
+<img src="images/showcases/malabar-table/menu.webp" alt="Digital menu with category tabs, search and dietary filters">
+<img src="images/showcases/malabar-table/prawn-moilee.webp" alt="Prawn Moilee with Malayalam name, portion choices and special pricing">
+<img src="images/showcases/malabar-table/offers.webp" alt="Menu filtered to show the Prawn Moilee promotion">
+<img src="images/showcases/malabar-table/dashboard.webp" alt="Prototype staff dashboard showing menu visits and dish availability"></template>
+      </dialog>
+    </article>
+<article class="demo" id="roamwild-demo">
+      <button class="demo-preview" aria-label="View Roamwild screenshots" aria-haspopup="dialog" aria-controls="roamwild">
+        <span class="device-pair">
+        <span class="browser-frame"><img src="images/showcases/roamwild/homepage.webp" alt="Roamwild destination selector over misty tea gardens in Munnar"
+          width="1920" height="1080" loading="lazy" decoding="async"></span>
+        <img src="images/showcases/roamwild/mobile.webp" alt="Roamwild mobile homepage with circular destination controls"
+          width="390" height="844" loading="lazy" decoding="async">
+      </span>
+      </button>
+      <div class="demo-copy">
+        <p class="eyebrow">Travel &amp; Tourism · Interactive Business Demo</p>
+        <h3>Roamwild <span>— Interactive Website Showcase</span></h3>
+        <p>A premium, cinematic travel website concept designed for travel organizers, tourism businesses and accommodation providers, featuring immersive animations, destination showcases and direct customer enquiry experiences.</p>
+        <ul class="highlights"><li>Package filters</li>
+<li>Photo galleries</li>
+<li>Enquiry preview</li></ul>
+        <ul class="tags" aria-label="Technologies"><li>React</li>
+<li>TypeScript</li>
+<li>Vite</li>
+<li>GSAP</li>
+<li>Lenis</li></ul>
+        <p class="demo-note">Roamwild is a fictional brand. Its WhatsApp preview lets you copy a sample enquiry without sending a message or booking a trip.</p>
+
+        <div class="business-actions">
+          <a class="btn btn--primary" href="https://travel-demo-phi.vercel.app/" aria-label="View Live Demo of Roamwild" target="_blank" rel="noopener">View Live Demo <span aria-hidden="true">↗</span></a>
+          <button class="btn btn--ghost" aria-haspopup="dialog" aria-controls="roamwild">Explore Features</button>
+        </div>
+      </div>
+      <dialog class="gallery" id="roamwild" aria-labelledby="roamwild-title" data-lenis-prevent>
+        <header>
+          <h3 id="roamwild-title">Roamwild</h3>
+          <button class="gallery-close" aria-label="Close gallery" autofocus>×</button>
+        </header>
+        <figure>
+          <img alt="">
+          <div class="gallery-controls">
+            <button aria-label="Previous screenshot">←</button>
+            <span aria-live="polite"></span>
+            <button aria-label="Next screenshot">→</button>
+          </div>
+          <figcaption></figcaption>
+        </figure>
+        <div class="gallery-details">
+          <p>Roamwild is a fictional brand. Its WhatsApp preview lets you copy a sample enquiry without sending a message or booking a trip.</p>
+          <ul><li>Explore destinations through cinematic photography and interactive transitions.</li>
+<li>Scroll through layered postcard views with depth effects and scroll-triggered animation.</li>
+<li>Filter packages by region or experience, then compare stays and trip highlights.</li>
+<li>Browse mobile-friendly galleries and try the WhatsApp booking enquiry flow.</li></ul>
+          <p><strong>Designed for</strong> Travel and group trip organizers, camping providers, resorts, homestays, adventure tourism companies and accommodation booking agencies.</p>
+          <a class="btn btn--primary" href="https://travel-demo-phi.vercel.app/" aria-label="View Live Demo of Roamwild" target="_blank" rel="noopener">View Live Demo <span aria-hidden="true">↗</span></a>
+        </div>
+        <template><img src="images/showcases/roamwild/homepage.webp" alt="Roamwild destination selector over misty tea gardens in Munnar">
+<img src="images/showcases/roamwild/mobile.webp" alt="Roamwild mobile homepage with circular destination controls">
+<img src="images/showcases/roamwild/destinations.webp" alt="Region and experience filters on the destinations page">
+<img src="images/showcases/roamwild/postcards.webp" alt="Four interactive destination postcards from the Kerala collection">
+<img src="images/showcases/roamwild/packages.webp" alt="Travel package cards for Munnar, forest stays and camping">
+<img src="images/showcases/roamwild/munnar.webp" alt="Munnar tea trails itinerary with duration and trip highlights">
+<img src="images/showcases/roamwild/gallery.webp" alt="Travel journal with a forest pool and photo filters">
+<img src="images/showcases/roamwild/experiences.webp" alt="Gallery of camps, hillside stays and backwater journeys">
+<img src="images/showcases/roamwild/about.webp" alt="Roamwild introduction beside a photograph of hikers at a cabin"></template>
+      </dialog>
+    </article>
+      </div>
+    </div>
+  </section>
+    <section class="section business" id="services">
+    <div class="container">
+      <div class="business-lead">
+        <div>
+          <header class="section-head">
+        <span class="section-head__index">06</span>
+        <p class="eyebrow">AVAILABLE FOR FREELANCE PROJECTS</p>
+      </header>
+          <h2 class="section-title">Let's Build Something <em>for Your Business.</em></h2>
+          <p class="business-intro">I design and develop modern websites, mobile applications and custom software solutions tailored to your business needs, combining thoughtful design with reliable engineering.</p>
+          <div class="business-actions">
+            <a class="btn btn--primary" href="#contact">Discuss Your Project</a>
+            <a class="btn btn--ghost" href="services/">View Services <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="service-list">
+
+        <div class="service-grid">
+          <article class="service spotlight">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16a9 9 0 0 1 18 0Z"/>
+      <path d="M10 4h4m-2 0v3M2 16h20M3 19l1 1q.5.5 1.5.5h13q1 0 1.5-.5l1-1M7 13q.7-1.6 2.4-2.3"/></svg>
+            <h3>Restaurant &amp; Hospitality Websites</h3>
+            <p>Digital menus, QR-based customer experiences, promotional pages and custom business workflows.</p>
+          </article>
+<article class="service spotlight">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.7 20Q1 20 2.3 17.6L8 7.5q1.2-2.2 2.5 0l5.8 10.1Q17.6 20 15 20Z"/>
+      <path d="m6 11 2.1 1.7q1.1.9 2.2 0l2.1-1.7m1.6 2.5 1.6-2.4q1.2-1.9 2.4.1l3.7 6.4Q23 20 20.3 20H15"/>
+      <circle cx="17.5" cy="5" r="2.4"/></svg>
+            <h3>Travel &amp; Tourism Websites</h3>
+            <p>Travel package showcases, destination galleries, accommodation websites and booking enquiry experiences.</p>
+          </article>
+<article class="service spotlight">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2" width="15" height="20" rx="4.2"/>
+      <path d="M10 5h4m-3 13.8h2M10 9l-2.5 2.5L10 14m4-5 2.5 2.5L14 14"/></svg>
+            <h3>Mobile Application Development</h3>
+            <p>Cross-platform mobile applications using Flutter, with scalable architecture and backend integrations.</p>
+          </article>
+<article class="service spotlight">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="4"/>
+      <path d="M2 9h20M9 9v11.5M6 6.3h.1m2.7 0h.1M12.5 13h6m-6 3.5H16"/></svg>
+            <h3>Custom Web Applications</h3>
+            <p>Responsive web applications, administrative dashboards and business management solutions.</p>
+          </article>
+<article class="service spotlight">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10q3.1 0 3.4 3.1l.7 7Q21.5 21.5 17 21.5H7q-4.5 0-4.1-4.4l.7-7Q3.9 7 7 7Z"/>
+      <path d="M8 9V6a4 4 0 0 1 8 0v3m-7.5 5a3.8 3.8 0 0 0 7 0"/></svg>
+            <h3>E-commerce Solutions</h3>
+            <p>Custom online storefronts, product catalogues and payment integrations.</p>
+          </article>
+<article class="service spotlight">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="19" height="7.5" rx="3"/>
+      <rect x="2.5" y="13.5" width="19" height="7.5" rx="3"/>
+      <path d="M6.5 6.75h.1m6.4 0h4.5m-11 10.5h.1m6.4 0h4.5"/></svg>
+            <h3>Backend &amp; API Development</h3>
+            <p>Scalable APIs, database architecture, real-time systems and third-party service integrations.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- business:end -->
+
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact">
       <div class="container">
         <header class="section-head">
-          <span class="section-head__index">05</span>
+          <span class="section-head__index">07</span>
           <p class="eyebrow">Let's talk</p>
         </header>
 

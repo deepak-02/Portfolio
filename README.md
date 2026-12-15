@@ -1,8 +1,8 @@
 # Deepak C K — Portfolio 2026
 
-Static site (HTML/CSS/JS). No build step.
+Static HTML, CSS and JavaScript. Both pages are ready to serve without a deployment build.
 
-- `index.html` — all content
+- `index.html` — portfolio and shared page shell
 - `css/styles.css` — design tokens (dark + light themes at the top), layout, components, responsive rules
 - `js/main.js` — interactions: theme toggle, smooth scroll, GSAP scroll effects, JARVIS loader, cursor, contact form
 - `js/vendor/` — GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13 (bundled locally)
@@ -14,13 +14,31 @@ Device support
   and data-saver mode run in "lite" mode: no loader, smooth scroll or heavy animation, and the animation libraries are not downloaded.
 
 SEO
-- `robots.txt`, `sitemap.xml`, `site.webmanifest`, canonical URL and JSON-LD (Person, ProfilePage, WebSite, projects) live at https://deepak-ck.in/.
+- `robots.txt`, `sitemap.xml`, `site.webmanifest`, canonical URL and JSON-LD (Person, ProfilePage, WebSite, projects) live at https://www.deepak-ck.in/.
 - `images/og-image.png` is the 1200×630 share preview.
 - Fonts are self-hosted in `fonts/` (Latin subsets of Geist, Geist Mono and Instrument Serif, SIL OFL). `vercel.json` sets long cache headers.
 - The canonical address is https://www.deepak-ck.in/ (the bare domain redirects there).
 - Crawlers, speed tests and automated browsers skip the loader and animations (add `?motion` to the URL to force them).
 
-Run locally: open `index.html`, or `npx serve .`
+## Local preview and editing
+
+Run `python -m http.server 8000 --bind 127.0.0.1` in this folder. Open [the portfolio](http://127.0.0.1:8000/) or [Services](http://127.0.0.1:8000/services/).
+
+- Edit `scripts/business-data.mjs` for the six services, process, demo features and screenshot captions. The demos are independent concepts. Roamwild previews a sample enquiry and Malabar Table uses a browser-local dashboard.
+- Run `node scripts/business.mjs` after changing this data, the templates, or shared navigation, metadata or contact markup. It updates the marked business block in `index.html` and regenerates `services/index.html` with crawlable HTML and structured data. Keep both HTML files with the source.
+- `css/business.css` extends the existing theme. `js/gallery.js` handles the native dialogs, keyboard navigation and in-place screenshot viewing. Additional screenshots stay in inert templates until selected.
+- `images/showcases/` contains local WebP captures of the deployed demos at 1920 × 1080 and 390 × 844. `images/og-services.jpg` is the Services sharing preview.
+
+Check both themes, the mobile menu, gallery arrows and Escape, and the contact links on both pages. Use `?motion` when testing animations in automated browsers. Avoid sending real form enquiries during testing.
+
 Deploy: push to GitHub and import in Vercel (framework preset: Other).
 
 Contact form posts to `https://portfolio-backend-yq1y.onrender.com/api/contact/mail` with `{ name, email, message }`.
+
+## Search readiness
+
+Run `node scripts/business.mjs` and then `python scripts/check_search.py` before release. After a release, run `python scripts/check_search.py --live` to compare the public pages with the expected sitemap, canonical URLs, crawler permissions, social previews and structured data. These checks do not query search engine indexes.
+
+Keep the service questions in `scripts/business-data.mjs` accurate when reviewing generated copy. Check demo functionality against the deployed examples and keep prototype limitations visible. Update the sitemap modification dates for substantive page changes. The internal client toolkit stays outside the sitemap with noindex.
+
+After deployment, check both URLs in Google Search Console and Bing Webmaster Tools. Compare indexed URLs and selected canonicals with the sitemap. Monitor search queries, clicks and mobile Core Web Vitals separately from local browser tests.

@@ -727,7 +727,7 @@ a.info-row:hover .info-row__arrow { background: var(--btn-bg); color: var(--btn-
   .role { grid-template-columns: 160px minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .nav__cta { display: none; }
+  .nav__cta { padding-inline: 14px; font-size: .8125rem; }
   .nav__logo-text { display: none; }
   .hero { padding-top: 120px; }
   .hero__bottom { flex-direction: column; align-items: flex-start; }
@@ -767,6 +767,7 @@ a.info-row:hover .info-row__arrow { background: var(--btn-bg); color: var(--btn-
 
 /* Small phones (≤ 360px) */
 @media (max-width: 360px) {
+  .nav__verb { display: none; }
   :root { --gutter: 14px; --section-y: 80px; --radius-l: 22px; }
   .nav { top: 10px; }
   .nav__inner { height: 54px; padding: 0 6px 0 10px; }
@@ -800,6 +801,8 @@ a.info-row:hover .info-row__arrow { background: var(--btn-bg); color: var(--btn-
 
 /* Smartwatches & keypad phones (≤ 280px, e.g. 240×320 KaiOS, 184–250px watches) */
 @media (max-width: 280px) {
+  .nav__cta { padding-inline: 8px; font-size: .75rem; --h: 34px; }
+  .nav__cta svg { display: none; }
   html { font-size: 14px; }
   :root { --gutter: 10px; --section-y: 56px; --radius-l: 16px; --radius-m: 12px; }
   .nav { top: 6px; }

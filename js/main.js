@@ -114,7 +114,7 @@
   const tick = () => {
     clock.textContent = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date());
   };
-  tick(); setInterval(tick, 15000);
+  if (clock) { tick(); setInterval(tick, 15000); }
   $('.js-year').textContent = new Date().getFullYear();
 
   /* ---------- Mobile menu ---------- */
@@ -188,7 +188,7 @@
   });
   $('.nav__links').addEventListener('mouseleave', () => movePill(activeLink));
 
-  const sections = ['about', 'experience', 'skills', 'work', 'contact'].map(id => document.getElementById(id));
+  const sections = ['about', 'experience', 'skills', 'work', 'showcases', 'services', 'process', 'contact'].map(id => document.getElementById(id));
   if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
@@ -263,10 +263,25 @@
     });
   }
 
+  /* ---------- Services preview parallax ---------- */
+  if (finePointer && !reduceMotion && $('.service-strip')) {
+    const lead = $('.business-lead');
+    lead.addEventListener('pointermove', event => {
+      const bounds = lead.getBoundingClientRect();
+      lead.style.setProperty('--drift', ((event.clientX - bounds.left) / bounds.width - .5) * 14 + 'px');
+      lead.style.setProperty('--lift', ((event.clientY - bounds.top) / bounds.height - .5) * 10 + 'px');
+    });
+    lead.addEventListener('pointerleave', () => {
+      lead.style.removeProperty('--drift');
+      lead.style.removeProperty('--lift');
+    });
+  }
+
   /* ---------- Hero interactive dot field ---------- */
   (function dotField() {
     if (LITE) return;
     const canvas = $('.hero__field');
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const hero = $('#home');
     let w, h, dpr, dots = [], pointer = { x: -9999, y: -9999 }, running = true, rgb = '255,255,255';
@@ -460,6 +475,51 @@
   /* =========================================================
      GSAP choreography
      ========================================================= */
+  // The services page shares the navigation and contact form, without the portfolio intro.
+  function animateBand() {
+    /* --- Tech band: two rows drift in opposite directions; scrolling speeds them up,
+           flips their direction and leans the type with the scroll velocity --- */
+    const bandRows = $$('.band__row').map((row, i) => {
+      const track = row.querySelector('.band__track');
+      const list = row.querySelector('.band__list');
+      track.appendChild(list.cloneNode(true)).setAttribute('aria-hidden', 'true');
+      const base = i === 0 ? 1 : -1;                        // row 1 moves left, row 2 right
+      const tween = gsap.fromTo(track, { xPercent: base > 0 ? 0 : -50 }, {
+        xPercent: base > 0 ? -50 : 0, ease: 'none', repeat: -1,
+        duration: Math.max(24, list.offsetWidth / 60)       // ~60px per second, whatever the content width
+      });
+      const skew = gsap.quickTo(track, 'skewX', { duration: 0.5, ease: 'power3.out' });
+      row.addEventListener('pointerenter', () => gsap.to(tween, { timeScale: 0.25, duration: 0.6 }));
+      row.addEventListener('pointerleave', () => gsap.to(tween, { timeScale: 1, duration: 0.6 }));
+      return { tween, skew };
+    });
+    let bandDir = 1;
+    ScrollTrigger.create({
+      trigger: '.band', start: 'top bottom', end: 'bottom top',
+      onUpdate: self => {
+        const v = self.getVelocity();
+        if (self.direction !== bandDir) bandDir = self.direction;
+        const boost = 1 + Math.min(4, Math.abs(v) / 500);
+        bandRows.forEach(({ tween, skew }) => {
+          gsap.to(tween, { timeScale: bandDir * boost, duration: 0.25, overwrite: true });
+          gsap.to(tween, { timeScale: bandDir, duration: 1.2, delay: 0.25, ease: 'power2.out' });
+          skew(gsap.utils.clamp(-8, 8, -v / 300));
+        });
+      },
+      onLeave: () => bandRows.forEach(({ skew }) => skew(0)),
+      onLeaveBack: () => bandRows.forEach(({ skew }) => skew(0))
+    });
+    ScrollTrigger.addEventListener('scrollEnd', () => bandRows.forEach(({ skew }) => skew(0)));
+    gsap.from('.band__row', { opacity: 0, y: 24, duration: 1.2, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.band', start: 'top 95%' } });
+  }
+
+  if (!$('.hero__title')) {
+    if (hasGSAP && !reduceMotion) {
+      gsap.registerPlugin(ScrollTrigger);
+      animateBand();
+    }
+    return;
+  }
   const heroChars = $$('.js-split-chars').flatMap(splitChars);
   const titleWords = $$('.js-split-words').map(el => splitWords(el, true));
   const scrubWords = $$('.js-scrub-words').flatMap(el => splitWords(el, false));
@@ -654,42 +714,7 @@
     });
   });
 
-  stage(() => {
-    /* --- Tech band: two rows drift in opposite directions; scrolling speeds them up,
-           flips their direction and leans the type with the scroll velocity --- */
-    const bandRows = $$('.band__row').map((row, i) => {
-      const track = row.querySelector('.band__track');
-      const list = row.querySelector('.band__list');
-      track.appendChild(list.cloneNode(true)).setAttribute('aria-hidden', 'true');
-      const base = i === 0 ? 1 : -1;                        // row 1 moves left, row 2 right
-      const tween = gsap.fromTo(track, { xPercent: base > 0 ? 0 : -50 }, {
-        xPercent: base > 0 ? -50 : 0, ease: 'none', repeat: -1,
-        duration: Math.max(24, list.offsetWidth / 60)       // ~60px per second, whatever the content width
-      });
-      const skew = gsap.quickTo(track, 'skewX', { duration: 0.5, ease: 'power3.out' });
-      row.addEventListener('pointerenter', () => gsap.to(tween, { timeScale: 0.25, duration: 0.6 }));
-      row.addEventListener('pointerleave', () => gsap.to(tween, { timeScale: 1, duration: 0.6 }));
-      return { tween, skew };
-    });
-    let bandDir = 1;
-    ScrollTrigger.create({
-      trigger: '.band', start: 'top bottom', end: 'bottom top',
-      onUpdate: self => {
-        const v = self.getVelocity();
-        if (self.direction !== bandDir) bandDir = self.direction;
-        const boost = 1 + Math.min(4, Math.abs(v) / 500);
-        bandRows.forEach(({ tween, skew }) => {
-          gsap.to(tween, { timeScale: bandDir * boost, duration: 0.25, overwrite: true });
-          gsap.to(tween, { timeScale: bandDir, duration: 1.2, delay: 0.25, ease: 'power2.out' });
-          skew(gsap.utils.clamp(-8, 8, -v / 300));
-        });
-      },
-      onLeave: () => bandRows.forEach(({ skew }) => skew(0)),
-      onLeaveBack: () => bandRows.forEach(({ skew }) => skew(0))
-    });
-    ScrollTrigger.addEventListener('scrollEnd', () => bandRows.forEach(({ skew }) => skew(0)));
-    gsap.from('.band__row', { opacity: 0, y: 24, duration: 1.2, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.band', start: 'top 95%' } });
-  });
+  stage(animateBand);
 
   stage(() => {
     /* --- Section heading rules draw across as each section arrives --- */
