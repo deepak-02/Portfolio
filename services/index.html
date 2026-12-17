@@ -178,7 +178,6 @@
       var c = navigator.connection || {};
       var old = !('IntersectionObserver' in window) || !window.CSS || !CSS.supports || !CSS.supports('display', 'grid');
       var lite = old || Math.min(screen.width, window.innerWidth || 9999) < 300 || c.saveData === true;
-      var intro = /[?&]motion(?:[=&]|$)/.test(location.search);
       window.__LITE__ = lite;
       if (lite) d.className += ' lite';
     })();
