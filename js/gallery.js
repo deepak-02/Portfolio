@@ -8,6 +8,8 @@ document.querySelectorAll('.gallery').forEach(dialog => {
   function show(index) {
     current = (index + slides.length) % slides.length;
     const slide = slides[current];
+    image.width = slide.width;
+    image.height = slide.height;
     image.src = slide.src;
     image.alt = slide.alt;
     dialog.querySelector('figcaption').textContent = slide.alt;

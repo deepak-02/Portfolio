@@ -4,8 +4,8 @@ import { capabilities, demos, questions, services, steps } from './business-data
 const home = readFileSync('index.html', 'utf8').replaceAll('\r\n', '\n');
 const site = 'https://www.deepak-ck.in/';
 const url = site + 'services/';
-const title = 'Deepak C K · Freelance Software Developer in Kerala';
-const description = 'Hire Deepak C K in Kerala for React websites, Flutter apps and custom business software. Try restaurant and travel demos and discuss your project.';
+const title = 'Freelance Flutter and React Developer in Kerala | Deepak C K';
+const description = 'Try a restaurant QR menu or a travel enquiry demo. See how Deepak C K builds Flutter apps, React websites and custom software in Kerala.';
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const list = items => items.map(item => `<li>${escape(item)}</li>`).join('\n');
 const head = (index, label) => `<header class="section-head">
@@ -64,7 +64,7 @@ function showcase(demo, standalone) {
           <button class="gallery-close" aria-label="Close gallery" autofocus>×</button>
         </header>
         <figure>
-          <img alt="">
+          <img alt="" width="1920" height="1080">
           <div class="gallery-controls">
             <button aria-label="Previous screenshot">←</button>
             <span aria-live="polite"></span>
@@ -78,8 +78,7 @@ function showcase(demo, standalone) {
           <p><strong>Designed for</strong> ${demo.audience}</p>
           ${live}
         </div>
-        <template>${Object.entries(images).map(([key, alt]) =>
-          `<img src="images/showcases/${id}/${key}.webp" alt="${escape(alt)}">`).join('\n')}</template>
+        <template>${Object.keys(images).map(key => screenshot(demo, key)).join('\n')}</template>
       </dialog>
     </article>`;
 }
@@ -118,8 +117,8 @@ function freelance(standalone) {
       <div class="business-lead">
         <div>
           ${head(standalone ? '01' : '06', 'AVAILABLE FOR FREELANCE PROJECTS')}
-          <${heading} class="section-title">Let's Build Something <em>for Your Business.</em></${heading}>
-          <p class="business-intro">I design and develop modern websites, mobile applications and custom software solutions tailored to your business needs, combining thoughtful design with reliable engineering.</p>
+          <${heading} class="section-title">Freelance Flutter and React developer <em>in Kerala</em></${heading}>
+          <p class="business-intro">I’m Deepak C K, based in Alappuzha. I build mobile apps, websites and the APIs behind them. Try a restaurant menu or explore a travel enquiry from a customer’s perspective.</p>
           <div class="business-actions">
             <a class="btn btn--primary" href="#contact">Discuss Your Project</a>
             ${standalone ? '<a class="btn btn--ghost" href="#showcases">Explore Business Demos</a>' : '<a class="btn btn--ghost" href="services/">View Services <span aria-hidden="true">↗</span></a>'}
@@ -131,12 +130,13 @@ function freelance(standalone) {
     ${serviceStrip()}
     <div class="container">` : ''}
       <div class="service-list"${standalone ? ' id="services"' : ''}>
-        ${standalone ? '<h2>Freelance services</h2><p>I’m Deepak C K, a freelance full-stack developer based in Alappuzha, Kerala. I build React websites, Flutter apps and custom software for businesses.</p>' : ''}
+        ${standalone ? '<h2>Freelance services</h2><p>Choose the part of your project you need help with, from a customer-facing app to the dashboard your team uses every day.</p>' : ''}
         <div class="service-grid">
           ${services.map(service => `<article class="service spotlight">
             ${serviceIcon(service)}
             <h3>${escape(service.name)}</h3>
             <p>${service.text}</p>
+            ${service.id === 'flutter' ? `<p><a href="${standalone ? '../' : ''}sanchara/"><u>See how Sanchara handles live trip updates</u> →</a></p>` : ''}
           </article>`).join('\n')}
         </div>
       </div>
@@ -172,10 +172,10 @@ const schema = {
   primaryImageOfPage: { '@type': 'ImageObject', url: site + 'images/og-services.jpg', width: 1200, height: 630 },
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: services.map(({ name, text }, i) => ({
+    itemListElement: services.map(({ id, name, text }, i) => ({
       '@type': 'ListItem', position: i + 1,
       item: {
-        '@type': 'Service', name, description: text,
+        '@type': 'Service', ...(id && { '@id': url + '#' + id }), name, description: text,
         provider: { '@id': site + '#person' },
       },
     })),
@@ -225,6 +225,7 @@ const navigation = segment('  <!-- Cursor -->', '  <main')
     links.map(([href, label], i) => `      <a href="${href}"><span>0${i+1}</span>${label}</a>\n`).join(''));
 
 const footer = segment('    <!-- ============ CONTACT')
+  .replace('<div class="contact__grid">', '<p class="business-intro">For an estimate, tell me who will use the product, what they need to do and which platforms you need. Include any existing designs, integrations and launch date. A rough idea is enough to start.</p><div class="contact__grid">')
   .replace('data-source="portfolio"', 'data-source="services"')
   .replace('index">07', 'index">04')
   .replace("Let's build something <em>great</em> together.", 'Discuss <em>your project</em>');

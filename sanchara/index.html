@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanchara | Flutter group travel app by Deepak C K</title>
+  <meta name="description" content="How I built Sanchara with Flutter and Node.js to share routes, send trip alerts and reconnect travellers to a live group map after a signal loss.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.deepak-ck.in/sanchara/">
+  <link rel="icon" href="../images/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.deepak-ck.in/sanchara/">
+  <meta property="og:title" content="Sanchara | A Flutter group travel case study">
+  <meta property="og:description" content="How the app rejoins a group trip after losing signal.">
+  <meta property="og:image" content="https://www.deepak-ck.in/images/og-image.png">
+  <meta property="og:image:alt" content="Deepak C K, full-stack developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sanchara | A Flutter group travel case study">
+  <meta name="twitter:description" content="How the app rejoins a group trip after losing signal.">
+  <meta name="twitter:image" content="https://www.deepak-ck.in/images/og-image.png">
+  <meta name="twitter:image:alt" content="Deepak C K, full-stack developer">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Sanchara: keeping a group trip connected",
+    "url": "https://www.deepak-ck.in/sanchara/",
+    "isPartOf": {"@id": "https://www.deepak-ck.in/#website"},
+    "author": {"@type": "Person", "@id": "https://www.deepak-ck.in/#person", "name": "Deepak C K", "url": "https://www.deepak-ck.in/"},
+    "about": {"@type": "SoftwareApplication", "name": "Sanchara", "url": "https://thesanchara.com"}
+  }
+  </script>
+  <script>try { if (localStorage.getItem('dck-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    nav, article, footer { width: min(90%, 960px); margin: auto; }
+    nav, footer { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; gap: 16px; flex-wrap: wrap; }
+    nav, section { border-bottom: 1px solid var(--line-strong); }
+    nav a, footer a { padding-block: 10px; }
+    a:hover { text-decoration: underline; }
+    header { padding: clamp(44px, 8vw, 96px) 0; border-bottom: 1px solid var(--line-strong); }
+    header img { border-radius: 22%; margin-bottom: 24px; }
+    h1.section-title { font-size: clamp(2.5rem, 7vw, 5.8rem); margin: 20px 0 28px; }
+    section { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; padding: 40px 0; }
+    h2 { font-size: 1.5rem; letter-spacing: -.04em; line-height: 1.2; }
+    article p:not(.eyebrow) { font-size: 1.12rem; line-height: 1.65; color: var(--text-2); max-width: 62ch; }
+    p + p { margin-top: 16px; }
+    @media(max-width: 680px) { section { grid-template-columns: 1fr; gap: 12px; } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio"><a href="../">← Deepak C K</a><a href="../services/">Freelance services →</a></nav>
+  <main>
+    <article>
+      <header>
+        <img src="../images/sanchara.webp" width="72" height="72" alt="Sanchara app icon">
+        <p class="eyebrow">Flutter case study · Deepak C K</p>
+        <h1 class="section-title">Sanchara: keeping a <em>group trip connected</em></h1>
+        <p>One rider stops for fuel. Another misses a turn. The group chat fills up with “Where are you?” I built Sanchara so people on the same trip can see where the group is heading and share changes along the way.</p>
+      </header>
+      <section>
+        <h2>Planning the ride</h2>
+        <p>Before setting off, the group can mark stops as waypoints along a route. On the road, the map shows live locations. If someone needs fuel or spots a hazard, they can send a trip alert. The route shows the plan, while the alerts explain why the group might change it.</p>
+      </section>
+      <section>
+        <h2>When the signal drops</h2>
+        <div>
+          <p>I built the mobile app in Flutter and the backend in Node.js. A live trip uses Socket.IO to exchange updates. Each trip has its own room, a channel for the people travelling together.</p>
+          <p>Imagine a rider losing coverage on a hill road. When the phone gets a connection again, the server needs to know which trip the rider was following. In the Flutter app, the reconnect handler sends the active trip ID again and asks to rejoin that room.</p>
+          <p>That lets the rider receive new updates without manually reopening the trip. There’s a limit to what this solves. Rejoining a room alone can’t recover every alert sent while the phone was offline.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What I’d test first</h2>
+        <p>For a similar app, I’d put two phones on the same trip and take one offline. After reconnecting it, I’d send an alert from the other phone and check that it arrives once. Then I’d switch trips and repeat the test to check that an old trip’s alerts stay out of the new one.</p>
+      </section>
+    </article>
+  </main>
+  <footer><a href="https://thesanchara.com">Explore Sanchara ↗</a><a class="btn btn--primary" href="../services/#contact">Discuss a Flutter app →</a></footer>
+</body>
+</html>

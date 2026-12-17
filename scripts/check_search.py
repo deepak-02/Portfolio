@@ -1,4 +1,4 @@
-"""Check the two public pages before deployment or against the live domain."""
+"""Check the public pages before deployment or against the live domain."""
 import json
 import sys
 from html.parser import HTMLParser
@@ -10,7 +10,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://www.deepak-ck.in/'
-PAGES = {SITE: 'ProfilePage', SITE + 'services/': 'CollectionPage'}
+PAGES = {SITE: 'ProfilePage', SITE + 'services/': 'CollectionPage', SITE + 'sanchara/': 'Article'}
 LIVE = '--live' in sys.argv
 
 

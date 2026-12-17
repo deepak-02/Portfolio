@@ -1,6 +1,6 @@
 # Deepak C K — Portfolio 2026
 
-Static HTML, CSS and JavaScript. Both pages are ready to serve without a deployment build.
+Static HTML, CSS and JavaScript. The portfolio, services and Sanchara case study are ready to serve without a deployment build.
 
 - `index.html` — portfolio and shared page shell
 - `css/styles.css` — design tokens (dark + light themes at the top), layout, components, responsive rules
@@ -18,7 +18,7 @@ SEO
 - `images/og-image.png` is the 1200×630 share preview.
 - Fonts are self-hosted in `fonts/` (Latin subsets of Geist, Geist Mono and Instrument Serif, SIL OFL). `vercel.json` sets long cache headers.
 - The canonical address is https://www.deepak-ck.in/ (the bare domain redirects there).
-- Crawlers, speed tests and automated browsers skip the loader and animations (add `?motion` to the URL to force them).
+- The homepage opens immediately. Append `?motion` to preview the full loader and intro. Reduced motion and data saver still take precedence.
 
 ## Local preview and editing
 
@@ -29,7 +29,7 @@ Run `python -m http.server 8000 --bind 127.0.0.1` in this folder. Open [the port
 - `css/business.css` extends the existing theme. `js/gallery.js` handles the native dialogs, keyboard navigation and in-place screenshot viewing. Additional screenshots stay in inert templates until selected.
 - `images/showcases/` contains local WebP captures of the deployed demos at 1920 × 1080 and 390 × 844. `images/og-services.jpg` is the Services sharing preview.
 
-Check both themes, the mobile menu, gallery arrows and Escape, and the contact links on both pages. Use `?motion` when testing animations in automated browsers. Avoid sending real form enquiries during testing.
+Check both themes, the mobile menu, gallery arrows and Escape, and the contact links on the portfolio and services pages. Use `?motion` when testing animations in automated browsers. Avoid sending real form enquiries during testing.
 
 Deploy: push to GitHub and import in Vercel (framework preset: Other).
 

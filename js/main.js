@@ -12,8 +12,7 @@
   // lite = smartwatches, keypad phones, old browsers, data-saver (decided in <head>)
   const LITE = !!window.__LITE__;
   const mq = q => !!(window.matchMedia && window.matchMedia(q).matches);
-  const BOT = !!window.__BOT__; // crawlers and speed tests get the finished page, no motion
-  const reduceMotion = LITE || BOT || mq('(prefers-reduced-motion: reduce)');
+  const reduceMotion = LITE || mq('(prefers-reduced-motion: reduce)');
   const finePointer = !LITE && mq('(hover: hover) and (pointer: fine)');
   const hasGSAP = !LITE && typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
 
@@ -623,7 +622,8 @@
     jarvisLoader(startHero);
   } else {
     gsap.set(heroChars, { clearProps: 'transform' });
-    heroIntro();
+    heroTitle.classList.add("is-revealed");
+    initNameHover();
   }
 
   /* --- JARVIS loader: HUD spins up while particles converge into the ring,

@@ -1,0 +1,9 @@
+# Deepak C K
+
+> Independent full-stack developer in Alappuzha, Kerala, India.
+
+## Work
+- [Portfolio](https://www.deepak-ck.in/) — Sanchara and other software projects.
+- [Services](https://www.deepak-ck.in/services/) — Flutter apps, React websites and backend development.
+- [Interactive demos](https://www.deepak-ck.in/services/#showcases) — Restaurant and travel prototypes.
+- [Sanchara case study](https://www.deepak-ck.in/sanchara/) - Flutter and Node.js for live group trips.

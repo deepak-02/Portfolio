@@ -15,9 +15,10 @@ export const services = [
       <circle cx="17.5" cy="5" r="2.4"/>`,
   },
   {
+    id: 'flutter',
     label: 'Mobile apps',
     name: 'Mobile Application Development',
-    text: 'Cross-platform mobile applications using Flutter, with scalable architecture and backend integrations.',
+    text: 'I build Flutter apps that connect to your backend, from sign-in and data entry to live map updates.',
     icon: `<rect x="4.5" y="2" width="15" height="20" rx="4.2"/>
       <path d="M10 5h4m-3 13.8h2M10 9l-2.5 2.5L10 14m4-5 2.5 2.5L14 14"/>`,
   },
