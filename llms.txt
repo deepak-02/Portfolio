@@ -6,4 +6,4 @@
 - [Portfolio](https://www.deepak-ck.in/) — Sanchara and other software projects.
 - [Services](https://www.deepak-ck.in/services/) — Flutter apps, React websites and backend development.
 - [Interactive demos](https://www.deepak-ck.in/services/#showcases) — Restaurant and travel prototypes.
-- [Sanchara case study](https://www.deepak-ck.in/sanchara/) - Flutter and Node.js for live group trips.
+- [Sanchara case study](https://www.deepak-ck.in/sanchara/) - How Deepak C K independently designed, built and deployed a group travel platform, including the mobile app, website, backend, SEO and hosting.

@@ -136,7 +136,7 @@ function freelance(standalone) {
             ${serviceIcon(service)}
             <h3>${escape(service.name)}</h3>
             <p>${service.text}</p>
-            ${service.id === 'flutter' ? `<p><a href="${standalone ? '../' : ''}sanchara/"><u>See how Sanchara handles live trip updates</u> →</a></p>` : ''}
+            ${service.id === 'flutter' ? `<p><a href="${standalone ? '../' : ''}sanchara/"><u>See how I built Sanchara from idea to launch</u> →</a></p>` : ''}
           </article>`).join('\n')}
         </div>
       </div>

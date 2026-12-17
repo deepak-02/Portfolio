@@ -3,27 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sanchara | Flutter group travel app by Deepak C K</title>
-  <meta name="description" content="How I built Sanchara with Flutter and Node.js to share routes, send trip alerts and reconnect travellers to a live group map after a signal loss.">
+  <title>Sanchara | Solo Full-Stack Case Study by Deepak C K</title>
+  <meta name="description" content="How I designed, built and launched Sanchara on my own, from the Flutter app and React website to the Express.js backend, MongoDB, real-time updates and VPS hosting.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.deepak-ck.in/sanchara/">
   <link rel="icon" href="../images/favicon.svg">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.deepak-ck.in/sanchara/">
-  <meta property="og:title" content="Sanchara | A Flutter group travel case study">
-  <meta property="og:description" content="How the app rejoins a group trip after losing signal.">
+  <meta property="og:title" content="Sanchara | How I built a group travel platform on my own">
+  <meta property="og:description" content="Deepak C K on designing the app, building the website and backend, and running Sanchara in production.">
   <meta property="og:image" content="https://www.deepak-ck.in/images/og-image.png">
   <meta property="og:image:alt" content="Deepak C K, full-stack developer">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sanchara | A Flutter group travel case study">
-  <meta name="twitter:description" content="How the app rejoins a group trip after losing signal.">
+  <meta name="twitter:title" content="Sanchara | How I built a group travel platform on my own">
+  <meta name="twitter:description" content="Deepak C K on designing the app, building the website and backend, and running Sanchara in production.">
   <meta name="twitter:image" content="https://www.deepak-ck.in/images/og-image.png">
   <meta name="twitter:image:alt" content="Deepak C K, full-stack developer">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Sanchara: keeping a group trip connected",
+    "articleSection": "Full-stack development",
+    "headline": "How I built Sanchara on my own",
     "url": "https://www.deepak-ck.in/sanchara/",
     "isPartOf": {"@id": "https://www.deepak-ck.in/#website"},
     "author": {"@type": "Person", "@id": "https://www.deepak-ck.in/#person", "name": "Deepak C K", "url": "https://www.deepak-ck.in/"},
@@ -54,28 +55,39 @@
     <article>
       <header>
         <img src="../images/sanchara.webp" width="72" height="72" alt="Sanchara app icon">
-        <p class="eyebrow">Flutter case study · Deepak C K</p>
-        <h1 class="section-title">Sanchara: keeping a <em>group trip connected</em></h1>
-        <p>One rider stops for fuel. Another misses a turn. The group chat fills up with “Where are you?” I built Sanchara so people on the same trip can see where the group is heading and share changes along the way.</p>
+        <p class="eyebrow">Full-stack case study · Deepak C K</p>
+        <h1 class="section-title">How I built Sanchara <em>on my own</em></h1>
+        <p>Sanchara helps groups plan a route, share live locations and stay in touch on the road. I took it from planning the user experience to a working app, website and backend. I also set up the hosting and domain and handled bug fixes after launch.</p>
       </header>
       <section>
-        <h2>Planning the ride</h2>
-        <p>Before setting off, the group can mark stops as waypoints along a route. On the road, the map shows live locations. If someone needs fuel or spots a hazard, they can send a trip alert. The route shows the plan, while the alerts explain why the group might change it.</p>
+        <h2>Planning the experience</h2>
+        <div>
+          <p>One rider stops for fuel. Another misses a turn. Soon the group chat fills up with “Where are you?” That’s the problem I wanted Sanchara to solve.</p>
+          <p>I planned and designed the interface around what people need before and during a ride. Before departure, they can mark stops along the route. On the road, the live map shows where everyone is, and a trip alert lets a rider flag a hazard or a fuel stop.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Building the app and backend</h2>
+        <p>I built the mobile app in Flutter and wrote the API with Express.js on Node.js. I used MongoDB to store trip data. For updates that need to reach the group as they happen, I connected the app to the server with Socket.IO.</p>
       </section>
       <section>
         <h2>When the signal drops</h2>
         <div>
-          <p>I built the mobile app in Flutter and the backend in Node.js. A live trip uses Socket.IO to exchange updates. Each trip has its own room, a channel for the people travelling together.</p>
+          <p>Each trip has its own Socket.IO room, a channel for the people travelling together. Getting back online and getting back into the right room are two separate steps.</p>
           <p>Imagine a rider losing coverage on a hill road. When the phone gets a connection again, the server needs to know which trip the rider was following. In the Flutter app, the reconnect handler sends the active trip ID again and asks to rejoin that room.</p>
           <p>That lets the rider receive new updates without manually reopening the trip. There’s a limit to what this solves. Rejoining a room alone can’t recover every alert sent while the phone was offline.</p>
         </div>
       </section>
       <section>
-        <h2>What I’d test first</h2>
-        <p>For a similar app, I’d put two phones on the same trip and take one offline. After reconnecting it, I’d send an alert from the other phone and check that it arrives once. Then I’d switch trips and repeat the test to check that an old trip’s alerts stay out of the new one.</p>
+        <h2>The website and search</h2>
+        <p>I built <a href="https://thesanchara.com"><u>the Sanchara website</u></a> in React so travellers could explore the product before installing it. I wrote the page title and description for search, configured crawler access in robots.txt and added a preview image and description for shared links.</p>
+      </section>
+      <section>
+        <h2>Launch and maintenance</h2>
+        <p>I set up the domain and deployed the backend on a virtual private server (VPS). I also handled testing and bug fixes across the product. Owning both ends of the connection meant I could follow a live update from the Flutter screen through the server and back to the other riders’ phones.</p>
       </section>
     </article>
   </main>
-  <footer><a href="https://thesanchara.com">Explore Sanchara ↗</a><a class="btn btn--primary" href="../services/#contact">Discuss a Flutter app →</a></footer>
+  <footer><a href="https://thesanchara.com">Explore Sanchara ↗</a><a class="btn btn--primary" href="../services/#contact">Discuss your project →</a></footer>
 </body>
 </html>
