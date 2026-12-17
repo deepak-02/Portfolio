@@ -4,8 +4,8 @@ import { capabilities, demos, questions, services, steps } from './business-data
 const home = readFileSync('index.html', 'utf8').replaceAll('\r\n', '\n');
 const site = 'https://www.deepak-ck.in/';
 const url = site + 'services/';
-const title = 'Freelance Flutter and React Developer in Kerala | Deepak C K';
-const description = 'Try a restaurant QR menu or a travel enquiry demo. See how Deepak C K builds Flutter apps, React websites and custom software in Kerala.';
+const title = 'Freelance App and Web Developer in Kerala | Deepak C K';
+const description = 'Hire Deepak C K in Kerala to build a mobile app, website or custom business software. Try a digital restaurant menu or explore a travel website demo.';
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const list = items => items.map(item => `<li>${escape(item)}</li>`).join('\n');
 const head = (index, label) => `<header class="section-head">
@@ -117,8 +117,8 @@ function freelance(standalone) {
       <div class="business-lead">
         <div>
           ${head(standalone ? '01' : '06', 'AVAILABLE FOR FREELANCE PROJECTS')}
-          <${heading} class="section-title">Freelance Flutter and React developer <em>in Kerala</em></${heading}>
-          <p class="business-intro">I’m Deepak C K, based in Alappuzha. I build mobile apps, websites and the APIs behind them. Try a restaurant menu or explore a travel enquiry from a customer’s perspective.</p>
+          <${heading} class="section-title">Freelance app and web developer <em>in Kerala</em></${heading}>
+          <p class="business-intro">I’m Deepak C K, based in Alappuzha. I build mobile apps and websites for businesses. Try the demos to see how your customers could browse a menu or enquire about a trip.</p>
           <div class="business-actions">
             <a class="btn btn--primary" href="#contact">Discuss Your Project</a>
             ${standalone ? '<a class="btn btn--ghost" href="#showcases">Explore Business Demos</a>' : '<a class="btn btn--ghost" href="services/">View Services <span aria-hidden="true">↗</span></a>'}
